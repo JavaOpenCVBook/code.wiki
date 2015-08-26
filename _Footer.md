@@ -1,0 +1,1 @@
+For more detailed explanations check out the book OpenCV 3.0 Computer Vision with Java https://www.packtpub.com/application-development/opencv-java-javacv
