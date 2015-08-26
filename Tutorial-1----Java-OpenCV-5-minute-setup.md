@@ -57,7 +57,8 @@ Add a new source folder right-clicking your project and New -> Source Folder... 
 It's time to create your main class: right-click your project and New -> Class, and then give it a name, i.e. Main, and make sure you check the public static void main(String[] args), so it will be executable.
 Add the following code to it:
 
-`	static{ System.loadLibrary(Core.NATIVE_LIBRARY_NAME); }
+`public class Main {
+	static{ System.loadLibrary(Core.NATIVE_LIBRARY_NAME); }`
 
 	public static void main(String[] args) {
 		System.out.println("Welcome to OpenCV " + Core.VERSION);
@@ -69,5 +70,7 @@ Add the following code to it:
 		mc5.setTo(new Scalar(5));
 		System.out.println("OpenCV Mat data:\n" + m.dump());
 	}
-`
+
+}
+
 Right click your project -> Run as -> Java application -> Point to the Main class, press ok and it should run.
