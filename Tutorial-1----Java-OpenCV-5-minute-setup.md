@@ -1,4 +1,4 @@
-This tutorial will show you how to setup OpenCV for Java in 5 minutes.
+> This tutorial will show you how to setup OpenCV for Java in 5 minutes.
 
 **1- Download and install Maven:**
 
@@ -11,22 +11,45 @@ Check that Maven was correctly installed opening a new terminal and typing: mvn 
 
 There's a pom.xml available from https://github.com/JavaOpenCVBook/code/blob/master/chapter2/opencv-gui/pom.xml . Simply right-click the RAW button and save this in your computer. Remember to open it and change a couple details, like the groupId, the name of your project, and the version. 
 
+`<modelVersion>4.0.0</modelVersion>`
 
-***
+`<groupId>org.javaopencvbook</groupId>`
 
-  <modelVersion>4.0.0</modelVersion>
-  <groupId>org.javaopencvbook</groupId>
-  <artifactId>opencv-gui</artifactId>
-  <packaging>jar</packaging>
-  <version>1.0-SNAPSHOT</version>
-  <name>opencv-gui</name>
-  <url>http://maven.apache.org</url>
+`<artifactId>opencv-gui</artifactId>`
 
-***
+`<packaging>jar</packaging>`
+
+`<version>1.0-SNAPSHOT</version>`
+
+`<name>opencv-gui</name>`
+
+`<url>http://maven.apache.org</url>`
+
+Notice that this pom.xml refers to a 32-bit Java Runtime Environment, as seen on:
+
+`<dependency>`
+
+		`<groupId>org.javaopencvbook</groupId>`
+
+		`<artifactId>opencvjar-runtime</artifactId>`
+
+		`<version>3.0.0</version>`
+
+		`<classifier>natives-windows-x86</classifier>`
+
+`</dependency>`
+
+If you have a 64-bit JRE, change the classifier to `natives-windows-x86_64` and save your pom.xml.
 
 
 **3- Package your project**
 
- Now it's time for Maven to do  his job. In the command prompt, go to the place you saved your pom.xml file, and issue the following command:
+ Now it's time for Maven to do his job. In the command prompt, go to the place you saved your pom.xml file, and issue the following command:
 
 >mvn package
+
+This will download all native files required for you to run your project. In order to bring it to eclipse, simply type:
+
+>mvn eclipse:eclipse
+
+It will generate a project that can be easily imported in Eclipse. Before running it, check your referenced libraries and look for opencvjar-3.0.0 and right click it -> Properties -> Native library -> Workspace -> Point it to the native file location, e.g.: opencv-gui/target/natives . Right click your project -> Run as -> Java application -> Point to the App class, press ok and it should run.
