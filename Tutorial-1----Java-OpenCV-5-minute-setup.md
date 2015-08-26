@@ -5,6 +5,7 @@ Maven is a project management tool that simplifies the process of retrieving dep
 This is basically: "Adding to PATH: Add the unpacked distribution’s bin directory to your user PATH environment variable by opening up the system properties (WinKey + Pause), selecting the “Advanced” tab, and the “Environment Variables” button, then adding or selecting the PATH variable in the user variables with the value C:\Program Files\apache-maven-3.3.3\bin. The same dialog can be used to set JAVA_HOME to the location of your JDK, e.g. C:\Program Files\Java\jdk1.7.0_51".
 Check that Maven was correctly installed opening a new terminal and typing: mvn -v.
 
+
 2. Get your starting pom.xml
 There's a pom.xml available from https://github.com/JavaOpenCVBook/code/blob/master/chapter2/opencv-gui/pom.xml . Simply right-click the RAW button and save this in your computer. Remember to open it and change a couple details, like the groupId, the name of your project, and the version. 
 
@@ -21,8 +22,10 @@ There's a pom.xml available from https://github.com/JavaOpenCVBook/code/blob/mas
 
 ***
 
+
 3. Package your project
 
  Now it's time for Maven to do  his job. In the command prompt, go to the place you saved your pom.xml file, and issue the following command:
 
-> mvn package
+
+mvn package
