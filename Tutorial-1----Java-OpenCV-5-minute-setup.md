@@ -29,13 +29,13 @@ Notice that this pom.xml refers to a 32-bit Java Runtime Environment, as seen on
 
 `<dependency>`
 
-		`<groupId>org.javaopencvbook</groupId>`
+`<groupId>org.javaopencvbook</groupId>`
 
-		`<artifactId>opencvjar-runtime</artifactId>`
+`<artifactId>opencvjar-runtime</artifactId>`
 
-		`<version>3.0.0</version>`
+`<version>3.0.0</version>`
 
-		`<classifier>natives-windows-x86</classifier>`
+`<classifier>natives-windows-x86</classifier>`
 
 `</dependency>`
 
