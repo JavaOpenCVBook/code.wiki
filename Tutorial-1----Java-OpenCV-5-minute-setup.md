@@ -11,33 +11,34 @@ Check that Maven was correctly installed opening a new terminal and typing: mvn 
 
 There's a pom.xml available from https://github.com/JavaOpenCVBook/code/blob/master/chapter2/opencv-gui/pom.xml . Simply right-click the RAW button and save this in your computer. Remember to open it and change a couple details, like the groupId, the name of your project, and the version. 
 
-`<modelVersion>4.0.0</modelVersion>`
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.javaopencvbook</groupId>
+    <artifactId>opencv-gui</artifactId>
+    <packaging>jar</packaging>
+    <version>1.0-SNAPSHOT</version>
+    <name>opencv-gui</name>
+    <url>http://maven.apache.org</url>
 
-`<groupId>org.javaopencvbook</groupId>`
+    <repositories>
+        <repository>
+            <id>javaopencvbook</id>
+            <url>https://raw.github.com/JavaOpenCVBook/code/maven2/</url>
+        </repository>
+    </repositories>
 
-`<artifactId>opencv-gui</artifactId>`
+Notice that this pom.xml refers to a 32-bit Java Runtime Environment, as seen in `<classifier>` tag:
 
-`<packaging>jar</packaging>`
-
-`<version>1.0-SNAPSHOT</version>`
-
-`<name>opencv-gui</name>`
-
-`<url>http://maven.apache.org</url>`
-
-Notice that this pom.xml refers to a 32-bit Java Runtime Environment, as seen on:
-
-`<dependency>`
-
-`<groupId>org.javaopencvbook</groupId>`
-
-`<artifactId>opencvjar-runtime</artifactId>`
-
-`<version>3.0.0</version>`
-
-`<classifier>natives-windows-x86</classifier>`
-
-`</dependency>`
+    <dependency>
+        <groupId>org.javaopencvbook</groupId>
+        <artifactId>opencvjar</artifactId>
+        <version>3.0.0</version>
+    </dependency>
+    <dependency>
+        <groupId>org.javaopencvbook</groupId>
+        <artifactId>opencvjar-runtime</artifactId>
+        <version>3.0.0</version>
+        <classifier>natives-windows-x86</classifier>
+    </dependency>
 
 If you have a 64-bit JRE, change the classifier to `natives-windows-x86_64` and save your pom.xml.
 
@@ -57,20 +58,24 @@ Add a new source folder right-clicking your project and New -> Source Folder... 
 It's time to create your main class: right-click your project and New -> Class, and then give it a name, i.e. Main, and make sure you check the public static void main(String[] args), so it will be executable.
 Add the following code to it:
 
-`public class Main {
-	static{ System.loadLibrary(Core.NATIVE_LIBRARY_NAME); }`
+    import org.opencv.core.*;
 
-	public static void main(String[] args) {
-		System.out.println("Welcome to OpenCV " + Core.VERSION);
-		Mat m = new Mat(5, 10, CvType.CV_8UC1, new Scalar(0));
-		System.out.println("OpenCV Mat: " + m);
-		Mat mr1 = m.row(1);
-		mr1.setTo(new Scalar(1));
-		Mat mc5 = m.col(5);
-		mc5.setTo(new Scalar(5));
-		System.out.println("OpenCV Mat data:\n" + m.dump());
-	}
+    public class Main {
 
-}
+        static {
+            System.loadLibrary(Core.NATIVE_LIBRARY_NAME);
+        }
+
+        public static void main(String[] args) {
+            System.out.println("Welcome to OpenCV " + Core.VERSION);
+            Mat m = new Mat(5, 10, CvType.CV_8UC1, new Scalar(0));
+            System.out.println("OpenCV Mat: " + m);
+            Mat mr1 = m.row(1);
+            mr1.setTo(new Scalar(1));
+            Mat mc5 = m.col(5);
+            mc5.setTo(new Scalar(5));
+            System.out.println("OpenCV Mat data:\n" + m.dump());
+        }
+    }
 
 Right click your project -> Run as -> Java application -> Point to the Main class, press ok and it should run.
