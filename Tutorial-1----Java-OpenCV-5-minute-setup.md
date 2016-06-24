@@ -41,6 +41,7 @@ Notice that this pom.xml refers to a 32-bit Java Runtime Environment, as seen in
     </dependency>
 
 If you have a 64-bit JRE, change the classifier to `natives-windows-x86_64` and save your pom.xml.
+In case you are on a 64-bit mac, change the classifier to `natives-mac-x86_64` and use version 2.4.8 for the opnecvjar-runtime and opencvjar dependencies.
 
 
 **3- Package your project**
